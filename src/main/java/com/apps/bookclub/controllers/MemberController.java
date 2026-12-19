@@ -2,6 +2,7 @@ package com.apps.bookclub.controllers;
 
 import com.apps.bookclub.dtos.ChangePasswordRequest;
 import com.apps.bookclub.dtos.LoginRequest;
+import com.apps.bookclub.dtos.MemberRatingsResponse;
 import com.apps.bookclub.dtos.MemberResponse;
 import com.apps.bookclub.entities.Member;
 import com.apps.bookclub.services.MemberService;
@@ -38,7 +39,12 @@ public class MemberController {
                         member.getId(),
                         member.getName(),
                         member.getAverageRating(),
-                        member.getRatings(),
+                        member.getRatings().stream()
+                                .sorted(Comparator.comparing(
+                                        MemberRatingsResponse::meetingDate,
+                                        Comparator.reverseOrder()
+                                ))
+                                .toList(),
                         member.getRole()
                 ))
                 .toList();

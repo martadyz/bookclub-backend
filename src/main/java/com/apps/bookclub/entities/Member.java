@@ -86,6 +86,7 @@ public class Member {
                         rating.getId(),
                         rating.getBook().getId(),
                         rating.getBook().getTitle(),
+                        rating.getBook().getMeetingDate(),
                         rating.getScore()
                 ))
                 .toList();
